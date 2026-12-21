@@ -1,0 +1,1 @@
+"""Privus Formatus local worker."""

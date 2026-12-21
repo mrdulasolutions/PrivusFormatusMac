@@ -1,0 +1,53 @@
+Kernel blocked 127.0.0.1
+Kernel blocked 192.0.2.1
+test_curation_and_renderer (test_evidence.Evidence.test_curation_and_renderer) ... ok
+test_expiry (test_evidence.Evidence.test_expiry) ... ok
+test_privacy_and_export_boundary (test_evidence.Evidence.test_privacy_and_export_boundary) ... ok
+test_receipt_corruption (test_evidence.Evidence.test_receipt_corruption) ... ok
+test_teacher_failure_stops (test_evidence.Evidence.test_teacher_failure_stops) ... ok
+test_transfer_is_locked (test_evidence.Evidence.test_transfer_is_locked) ... ok
+test_explicit (test_factory.Orders.test_explicit) ... ok
+test_grading (test_factory.Orders.test_grading) ... ok
+test_grounding (test_factory.Orders.test_grounding) ... ok
+test_no_network (test_factory.Orders.test_no_network) ... ok
+test_regression (test_factory.Orders.test_regression) ... ok
+test_split (test_factory.Orders.test_split) ... ok
+test_checkpoint (test_factory.Store.test_checkpoint) ... ok
+test_denied_source (test_factory.Store.test_denied_source) ... ok
+test_links_and_change (test_factory.Store.test_links_and_change) ... ok
+test_low_disk (test_factory.Store.test_low_disk) ... ok
+test_malformed (test_factory.Store.test_malformed) ... ok
+test_no_fallback (test_factory.Store.test_no_fallback) ... ok
+test_pack (test_factory.Store.test_pack) ... ok
+test_policy (test_factory.Store.test_policy) ... ok
+test_protocol (test_factory.Store.test_protocol) ... ok
+test_real_retrieval (test_factory.Store.test_real_retrieval) ... ok
+test_recover_pause_and_cancel (test_factory.Store.test_recover_pause_and_cancel) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.100s
+
+OK
+Building for debugging...
+[1 / 12]
+[3 / 14] Formatus
+[7 / 18] Formatus-product
+[11 / 23] Formatus
+[15 / 23] Formatus-product
+[18 / 19] FormatusTests-product
+Build complete! (2.60 sec)
+Test Suite 'All tests' started at 2026-12-21 09:45:28.159.
+Test Suite 'All tests' passed at 2026-12-21 09:45:28.161.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test destinations() started.
+◇ Test experimentalIsDistinct() started.
+◇ Test mismatchedVersion() started.
+◇ Test bundledReadOnlyHandshake() started.
+✔ Test experimentalIsDistinct() passed after 0.001 seconds.
+✔ Test destinations() passed after 0.001 seconds.
+✔ Test mismatchedVersion() passed after 0.001 seconds.
+✔ Test bundledReadOnlyHandshake() passed after 1.956 seconds.
+✔ Test run with 4 tests in 0 suites passed after 1.956 seconds.

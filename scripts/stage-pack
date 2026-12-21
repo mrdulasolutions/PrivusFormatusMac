@@ -1,0 +1,13 @@
+#!/bin/zsh
+# Connected staging only. No downloads are performed by the worker.
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p .stage/base
+for f in config.json tokenizer_config.json tokenizer.json generation_config.json LICENSE model.safetensors; do
+  if [[ ! -f .stage/base/$f ]]; then
+    curl --proto '=https' --proto-redir '=https' --max-time 600 -fsSL --retry 2 "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/$f" -o ".stage/$f.part"
+    mv ".stage/$f.part" ".stage/base/$f"
+  fi
+done
+cp engine/formatus/approved.json .stage/base/manifest.json
+engine/.venv/bin/python -I -B engine/entry.py verify .stage/base

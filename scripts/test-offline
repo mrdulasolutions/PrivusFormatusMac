@@ -1,0 +1,18 @@
+#!/bin/zsh
+set -eu
+cd "$(dirname "$0")/.."
+deny='(version 1)(allow default)(deny network*)'
+/usr/bin/sandbox-exec -p "$deny" engine/.venv/bin/python -I -B - <<'PY'
+import socket
+for host in ["127.0.0.1","192.0.2.1"]:
+    with socket.socket() as s:
+        s.settimeout(1)
+        try: s.connect((host, 443))
+        except PermissionError: print("Kernel blocked", host)
+        else: raise SystemExit("unexpected network access")
+PY
+(cd engine && /usr/bin/sandbox-exec -p "$deny" .venv/bin/python -B -m unittest discover -s tests -v)
+if [[ $# -gt 0 ]]; then
+    export FORMATUS_RESOURCES="$1/Contents/Resources"
+fi
+swift test --package-path macos

@@ -1,0 +1,12 @@
+#!/bin/zsh
+set -eu
+cd "$(dirname "$0")/.."
+python=engine/.venv/bin/python
+entry=engine/entry.py
+if [[ $# -gt 0 ]]; then
+  python="$1/Contents/Resources/runtime/bin/python3.12"
+  entry="$1/Contents/Resources/engine/entry.py"
+fi
+dest=$(mktemp -d "$PWD/.stage/benchmark.XXXXXXXX")
+echo "$dest"
+/usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' /usr/bin/env -i HOME="$HOME" PATH=/usr/bin:/bin LANG=en_US.UTF-8 "$python" -I -B -u "$entry" benchmark "$PWD/.stage/base" "$PWD/fixtures" "$dest/run"

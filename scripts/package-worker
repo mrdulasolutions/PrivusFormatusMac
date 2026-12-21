@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Stage an isolated standalone Python tree from the locked ARM environment."""
+from importlib.metadata import distributions
+from pathlib import Path
+import json
+import shutil
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[1]
+dest = Path(sys.argv[1]).absolute()
+base = Path(sys.base_prefix)
+if sys.version_info[:3] != (3,12,15) or not (base/"lib/libpython3.12.dylib").exists():
+    raise SystemExit("Use the standalone ARM interpreter via scripts/bootstrap-dev")
+runtime = dest / "runtime"
+(runtime/"bin").mkdir(parents=True)
+shutil.copy2(base/"bin/python3.12", runtime/"bin")
+shutil.copytree(base/"lib", runtime/"lib", ignore=shutil.ignore_patterns("site-packages","__pycache__","*.pyc","*.a","pkgconfig"))
+site = Path(sys.prefix)/"lib/python3.12/site-packages"
+target = runtime/"lib/python3.12/site-packages"
+shutil.copytree(site,target,ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
+shutil.copytree(root/"engine/formatus", dest/"engine/formatus", ignore=shutil.ignore_patterns("__pycache__"))
+shutil.copyfile(root/"engine/entry.py", dest/"engine/entry.py")
+shutil.copyfile(root/"engine/uv.lock",dest/"uv.lock")
+shutil.copytree(root/"fixtures",dest/"Samples")
+items = []
+for dist in distributions(path=[str(target)]):
+    meta = dist.metadata
+    items.append(dict(name=meta["Name"],version=dist.version,
+        license=meta.get("License-Expression") or meta.get("License") or "Review notices",
+        notices=[str(f) for f in dist.files or [] if "license" in str(f).lower() or "notice" in str(f).lower()]))
+(dest/"inventory.json").write_text(json.dumps(dict(python=sys.version, packages=sorted(items,key=lambda i:i["name"])),indent=2))
+shutil.copyfile(base/"lib/python3.12/LICENSE.txt",dest/"Python-LICENSE.txt")
+for path in sorted(runtime.rglob("*")):
+    if path.is_file() and (path.suffix in {".so",".dylib"} or path.name == "python3.12"):
+        subprocess.run(["/usr/bin/codesign","--force","--sign","-",str(path)],check=True,stderr=subprocess.PIPE)

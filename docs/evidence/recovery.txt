@@ -1,0 +1,6 @@
+Paused during generation
+Recovered after forced trainer exit
+Experimental Exact JSON · Base 1/16 · Candidate 9/16 · Missing fields 4/4 · 95% interval [0.332, 0.769]
+Adapter 8.8 MB · 4-bit QLoRA · Round 2 of 2 · 1.27 GB peak MLX memory · 42.768 s this session
+{'answer': '{"part_number":"CK-620","quantity":27}'}
+Export reload, cancellation and earlier version preservation passed

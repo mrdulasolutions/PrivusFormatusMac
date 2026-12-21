@@ -1,0 +1,4 @@
+#!/bin/zsh
+set -eu
+cd "$(dirname "$0")/.."
+engine/.venv/bin/python -I -B scripts/recovery.py "$@"

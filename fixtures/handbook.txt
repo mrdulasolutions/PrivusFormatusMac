@@ -1,0 +1,4 @@
+Northwind Spindle Works • Fictional training workspace
+Orders are received at the Juniper loading dock.
+Each line contains a part number and a positive whole quantity. Never infer missing quantities.
+The receiving desk closes at four on weekdays.

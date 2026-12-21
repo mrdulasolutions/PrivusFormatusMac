@@ -1,0 +1,6 @@
+#!/bin/zsh
+set -eu
+cd "$(dirname "$0")/../engine"
+[[ $(uname -m) == arm64 && $(sw_vers -productVersion | cut -d. -f1) -ge 27 ]]
+uv sync --frozen --python 3.12.15 --managed-python
+.venv/bin/python -I -c 'import mlx.core as mx; assert mx.metal.is_available(); print(mx.device_info())'

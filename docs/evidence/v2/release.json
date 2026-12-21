@@ -1,0 +1,20 @@
+{
+  "build": 2,
+  "files": {
+    "Formatus-0.2.0-arm64.zip": {
+      "bytes": 155214985,
+      "sha256": "0c596c3c159c92ad4ead748b7fd9f7fdb22cce6ef2b959f77ca63a4df74df0ce"
+    },
+    "approved.json": {
+      "bytes": 1127,
+      "sha256": "a957d831802143d41e1c3dd6924a88290088669cc8aac92718237dc8711d5194"
+    },
+    "inventory.json": {
+      "bytes": 9622,
+      "sha256": "fe9a773e11f457366d079c41306a9e9ebb890cade6a97f84862a6f44c3e87d84"
+    }
+  },
+  "platform": "macOS 27 arm64",
+  "trust": "development",
+  "version": "0.2.0"
+}

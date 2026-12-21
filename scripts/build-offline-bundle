@@ -1,0 +1,23 @@
+#!/bin/zsh
+set -eu
+cd "$(dirname "$0")/.."
+swift build -c release --package-path macos
+mkdir -p dist
+stage="$(mktemp -d "$PWD/dist/development.XXXXXXXX")"
+app="$stage/Privus Formatus.app"
+mkdir -p "$app/Contents/MacOS"
+cp macos/Info.plist "$app/Contents/"
+cp macos/.build/release/Formatus "$app/Contents/MacOS/"
+engine/.venv/bin/python -I -B scripts/package-worker "$app/Contents/Resources"
+codesign --force --sign - "$app"
+codesign --verify --deep --strict "$app"
+r="$app/Contents/Resources"
+echo '{"version":1,"method":"state"}' | /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' /usr/bin/env -i HOME="$stage/check" PATH=/usr/bin:/bin "$r/runtime/bin/python3.12" -I -B "$r/engine/entry.py" rpc | grep '"result"'
+project="$PWD"
+cp "$r/inventory.json" "$r/engine/formatus/approved.json" "$stage/"
+cd "$stage"
+ditto -c -k --keepParent "$app" Formatus-0.2.0-arm64.zip
+shasum -a 256 Formatus-0.2.0-arm64.zip > SHA256SUMS
+"$project/engine/.venv/bin/python" -I "$project/scripts/seal.py" sign "$stage" > development.pub
+"$project/engine/.venv/bin/python" -I "$project/scripts/seal.py" verify "$stage" "$(cat development.pub)"
+echo "$app"

@@ -1,0 +1,7 @@
+# Product and acceptance scope
+
+A single Mac user connects approved files, states a goal, and creates a local assistant in one action. Preserve evidence through generation, rejection, revision, baseline and evaluation. The user never chooses an optimizer or prepares JSONL. Explicit weight requests must either produce a verified and evaluated adapter or stop. No autonomous publication, network activity, external tool calls, credential collection or feedback training.
+
+The release-blocking demonstration is an administrator-verified install on a disconnected fresh Apple Silicon Mac without developer tools. Use the fictional document and CSV, create the extraction model from SwiftUI, examine the independent scores, verify one new order, export and reload, restart and recover, cancel a run, reject a missing pack, and independently observe denied network access. Record failures and the exact host image. The development runs cover only part of this demonstration.
+
+Current focus is single-order extraction and cited source search. Additional tasks require independently labeled scenarios, data consent and provenance, stable split and rendering, diagnostic-only correction, route-matched baseline, confidence and regression tests, failed-state UI and verified export. No generic objective may authorize tools or policy changes. Connector breadth, accessible UI testing, stronger local process isolation and interoperable opt-in management remain separate work streams.

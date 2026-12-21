@@ -1,0 +1,196 @@
+{
+  "adapter": "25cca47dd33faafe3b3b9b459b45949340ca0843bc69fdfd5a4a8199da4ef6ef",
+  "compact": false,
+  "device": "Apple M4 Pro",
+  "diagnostics": {
+    "base": {
+      "missing_errors": 0,
+      "outcomes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "passed": 2,
+      "seconds": 1.1379,
+      "total": 8
+    },
+    "base_rag": {
+      "missing_errors": 0,
+      "outcomes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "passed": 2,
+      "seconds": 0.288,
+      "total": 8
+    },
+    "tuned": {
+      "missing_errors": 0,
+      "outcomes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": 8,
+      "seconds": 0.8988,
+      "total": 8
+    },
+    "tuned_rag": {
+      "missing_errors": 1,
+      "outcomes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "passed": 7,
+      "seconds": 1.0003,
+      "total": 8
+    }
+  },
+  "engine": {
+    "__init__.py": "ce92762e15cdc4576f634ddff10adcd49634ee86170c70a771da43238204afe9",
+    "knowledge.py": "7ade0fdd750bac8e95b4a551b3186898a905407c627064ff149c21b3d77faffc",
+    "learning.py": "db15fbacd17af66b66dd715820c8263b0064b5d21c21d1f128cd9734cfbff686",
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "orders.py": "629abe706e508fe46d5ebe9e6ecb23fe7c4e0440dcc69c9425e891604f0149dc",
+    "security.py": "e00048ac5f4dc6223c376a073c4704c4b3e4cee8ff67465cd96bc2509126a77a",
+    "transformers": "5.27.1",
+    "workspace.py": "1d5615faa4aa83c8bae1438a042cd892b70d7dfcbc247b4e32aa465c8b5a5a6d"
+  },
+  "evidence": "98d172c59080c1b1ef0191f7a6d656f56542c642f78eac637475a63b37290602",
+  "heldout": {
+    "base": {
+      "missing_errors": 0,
+      "outcomes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": 4,
+      "passed_gate": false,
+      "regressions": 0,
+      "seconds": 0.475,
+      "total": 16
+    },
+    "base_rag": {
+      "missing_errors": 0,
+      "outcomes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": 4,
+      "passed_gate": false,
+      "regressions": 0,
+      "seconds": 0.5631,
+      "total": 16
+    },
+    "tuned": {
+      "missing_errors": 0,
+      "outcomes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": 16,
+      "passed_gate": true,
+      "regressions": 0,
+      "seconds": 1.8346,
+      "total": 16
+    },
+    "tuned_rag": {
+      "missing_errors": 1,
+      "outcomes": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "passed": 15,
+      "passed_gate": false,
+      "regressions": 1,
+      "seconds": 1.9541,
+      "total": 16
+    }
+  },
+  "publication_authorized": false,
+  "recommendation": "tuned",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "schema": 1,
+  "selected_on_diagnostics": "tuned",
+  "suite": "northwind-extra-v1",
+  "training_snapshot": "b8cd99b07c1fdc1f2a74fb7ff63a9bb76ddeea5f45ebaff716a332a1f8dfc9ed"
+}
